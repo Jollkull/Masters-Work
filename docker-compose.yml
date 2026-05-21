@@ -1,0 +1,13 @@
+services:
+  puma560:
+    image: emitremus/puma560-ros2-jazzy:v3
+    container_name: puma560_dev
+    environment:
+      - DISPLAY=${DISPLAY}
+      - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - ./:/root/workspace_saved/src
+    network_mode: host
+    stdin_open: true
+    tty: true
+    command: bash -lc "source /opt/ros/jazzy/setup.bash && cd /root/workspace_saved && rm -rf build install log && colcon build --symlink-install && source install/setup.bash && ros2 launch puma560_moveit_config demo.launch.py"
